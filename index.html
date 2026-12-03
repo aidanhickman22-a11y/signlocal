@@ -4813,5 +4813,145 @@ updateAccountUI();
 onScroll();
 })();
 </script>
+<!-- =========================================================
+     SignLocal animations: scroll reveals + button hover effects
+     ========================================================= -->
+<style>
+
+
+/* Reveal on scroll: rise and unblur, staggered inside groups */
+.fx .fx-up { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(6px);
+  transition: opacity .7s var(--ease-out), transform .8s var(--ease-out), filter .7s var(--ease-out);
+  transition-delay: var(--fx-d, 0ms); }
+.fx .fx-up.fx-in { opacity: 1; transform: none; filter: none; }
+.fx .fx-left { transform: translateX(-36px); } .fx .fx-right { transform: translateX(36px); }
+
+/* Section headings: a brand underline draws in after the heading lands */
+.fx .fx-head { position: relative; }
+.fx .fx-head .h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); transform: scaleX(0); transform-origin: left;
+  transition: transform .7s .35s var(--ease-spring); }
+.fx .fx-head.fx-in .h2::after { transform: scaleX(1); }
+
+/* Teal band opens up from a rounded card to full width */
+.fx .fx-band { clip-path: inset(0 5% round 32px); transition: clip-path 1s var(--ease-out); }
+.fx .fx-band.fx-in { clip-path: inset(0 0 round 0); }
+
+/* How it works: dashed connectors draw left to right, numbers pop */
+@media (min-width: 760px) {
+  .fx .fx-steps li:not(:last-child)::after { transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease-out); }
+  .fx .fx-steps li.fx-in:not(:last-child)::after { transform: scaleX(1); transition-delay: calc(var(--fx-d, 0ms) + .35s); }
+}
+.fx .fx-steps .step-num { transform: scale(.4); transition: transform .55s var(--ease-spring); transition-delay: calc(var(--fx-d, 0ms) + .15s); }
+.fx .fx-steps li.fx-in .step-num { transform: none; }
+
+/* Buttons: shine sweep, glow, ripple, magnetic pull (set in script) */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn { transition: transform .22s var(--ease-out), translate .3s var(--ease-out), background-color .18s, border-color .18s, color .18s, box-shadow .25s var(--ease-out); }
+.btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-20deg) translateX(0); opacity: 0; }
+.btn-secondary::before, .btn-outline-light::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  transform: scaleY(0); transform-origin: bottom; transition: transform .35s var(--ease-out); }
+.btn-secondary::before { background: var(--surface-2); }
+.btn-outline-light::before { background: rgba(255, 255, 255, .12); }
+.fx-ripple { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; background: currentColor; opacity: .25;
+  transform: scale(0); animation: fxRipple .6s var(--ease-out) forwards; }
+@keyframes fxRipple { to { transform: scale(1); opacity: 0; } }
+@keyframes fxShine { from { left: -60%; opacity: 1; } to { left: 120%; opacity: 1; } }
+@media (hover: hover) {
+  .btn:hover::after { animation: fxShine .75s var(--ease-out); }
+  .btn-primary:hover { box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--primary) 70%, transparent); }
+  .btn-teal:hover { box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--teal) 70%, transparent); }
+  .btn-secondary:hover::before, .btn-outline-light:hover::before { transform: scaleY(1); }
+  .btn:hover .ic { transform: translateX(3px) scale(1.08); }
+
+  /* Nav: underline glides in */
+  .nav-link { position: relative; }
+  .nav-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 2px; border-radius: 2px;
+    background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease-out); }
+  .nav-link:not([aria-current="page"]):hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Text links: underline draws from the left */
+  .text-link, .path-cta { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease-out), transform .22s var(--ease-out); padding-bottom: 2px; }
+  .text-link:hover, a:hover .path-cta { background-size: 100% 2px; text-decoration: none; }
+
+  /* Cards: lift, icon tilts */
+  .path, .event-card, .region { position: relative; isolation: isolate; overflow: hidden; }
+  .path:hover, .region:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .event-card:hover { transform: translateY(-4px); }
+  .path-icon { transition: transform .45s var(--ease-spring); }
+  .path:hover .path-icon { transform: rotate(-8deg) scale(1.12); }
+  .asl-btn:hover .ic { animation: fxWave .6s var(--ease-out); }
+  @keyframes fxWave { 30% { transform: rotate(-14deg); } 60% { transform: rotate(10deg); } }
+  .brand:hover .brand-mark circle { animation: fxDot .5s var(--ease-spring); transform-origin: 50px 40px; }
+  @keyframes fxDot { 40% { transform: scale(1.35); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx .fx-up, .fx .fx-band, .fx .fx-steps .step-num, .fx .fx-steps li::after, .fx .fx-head .h2::after { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
+  .btn::after, .fx-ripple { display: none; }
+  .path:hover, .region:hover, .event-card:hover { transform: none; }
+}
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const app = document.getElementById('app');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  root.classList.add('fx');
+
+  /* Progress bar */
+
+  /* Reveal on scroll */
+  const io = 'IntersectionObserver' in window && !reduce
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+    : null;
+  const watch = (el) => { if (el.dataset.fx) return; el.dataset.fx = '1'; io ? io.observe(el) : el.classList.add('fx-in'); };
+  const up = (el, d = 0, dir = '') => { if (el.dataset.fx) return; el.classList.add('fx-up'); if (dir) el.classList.add(dir); el.style.setProperty('--fx-d', d + 'ms'); watch(el); };
+  const GROUPS = '.events-grid, .paths, .steps, .regions, .footer-grid, .more-list, .mini-list';
+  const arm = (scope) => {
+    scope.querySelectorAll('.section-head').forEach((el) => { el.classList.add('fx-head'); up(el); });
+    scope.querySelectorAll('.section-lede, .page-head, .hero-copy > *, .band-inner > *, .detail-head, .back-link').forEach((el, i) => {
+      const inHero = el.parentElement && el.parentElement.classList.contains('hero-copy');
+      up(el, inHero ? [...el.parentElement.children].indexOf(el) * 90 : 0);
+    });
+    scope.querySelectorAll('.hero-visual').forEach((el) => up(el, 250, 'fx-right'));
+    scope.querySelectorAll('.section > .wrap > .h2, .how .h2').forEach((el) => up(el));
+    scope.querySelectorAll(GROUPS).forEach((g) => {
+      if (g.closest('.map-layout')) return;
+      if (g.classList.contains('steps')) g.classList.add('fx-steps');
+      [...g.children].forEach((c, i) => up(c, Math.min(i, 7) * 80));
+    });
+    scope.querySelectorAll('.band').forEach((el) => { el.classList.add('fx-band'); watch(el); });
+  };
+  let queued = false;
+  const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; arm(app); }); };
+  new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
+  const footer = document.querySelector('.site-footer'); if (footer) arm(footer);
+  schedule();
+
+  /* Ripple on press */
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.btn'); if (!b || reduce) return;
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+    const dot = document.createElement('span');
+    dot.className = 'fx-ripple';
+    dot.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+    b.appendChild(dot); setTimeout(() => dot.remove(), 650);
+  });
+
+  if (!finePointer || reduce) return;
+  /* Magnetic pull on solid buttons */
+  document.addEventListener('pointermove', (e) => {
+    const b = e.target.closest('.btn-primary, .btn-teal, .btn-light');
+    if (b) { const r = b.getBoundingClientRect(); const x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height; b.style.translate = `${x * 8}px ${y * 6}px`; }
+  }, { passive: true });
+  document.addEventListener('pointerout', (e) => {
+    const b = e.target.closest('.btn-primary, .btn-teal, .btn-light');
+    if (b && !b.contains(e.relatedTarget)) b.style.translate = '';
+  });
+})();
+</script>
 </body>
 </html>
