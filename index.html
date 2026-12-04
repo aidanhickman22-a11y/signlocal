@@ -4673,16 +4673,22 @@ sheet.addEventListener('click', (e) => {
   if (e.target.closest('[data-close]')) sheet.close();
 });
 
-function openASL(topic) {
+function aslVideoFor(topic) {
+  if (/welcome/i.test(topic)) return 'welcome.mp4';
+  return null;
+}
+	function openASL(topic) {
   openSheet(`<div class="sheet-inner">
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head"><h2 class="sheet-title" id="sheet-title">Watch in ASL</h2><button type="button" class="icon-btn" data-close aria-label="Close">${icon('close')}</button></div>
     <div class="sheet-body">
-      <div class="video-ph" role="img" aria-label="Placeholder for an ASL video: ${esc(topic)}">
-        <span class="play" aria-hidden="true">${icon('play')}</span>
-        <p class="video-ph-title">ASL video coming soon</p>
-        <p class="video-ph-sub">${esc(topic)}</p>
-      </div>
+     ${aslVideoFor(topic)
+  ? `<video class="asl-video" src="${aslVideoFor(topic)}" controls playsinline preload="metadata" aria-label="ASL video: ${esc(topic)}"></video>`
+  : `<div class="video-ph" role="img" aria-label="Placeholder for an ASL video: ${esc(topic)}">
+      <span class="play" aria-hidden="true">${icon('play')}</span>
+      <p class="video-ph-title">ASL video coming soon</p>
+      <p class="video-ph-sub">${esc(topic)}</p>
+    </div>`}
       <p class="hint">We\u2019re recording ASL versions of every page. Until then, everything here is also written in plain English.</p>
     </div>
   </div>`);
@@ -4817,6 +4823,7 @@ onScroll();
      SignLocal animations: scroll reveals + button hover effects
      ========================================================= -->
 <style>
+	.asl-video { width: 100%; max-height: 70vh; border-radius: 16px; background: #000; object-fit: contain; display: block; }
 
 
 /* Reveal on scroll: rise and unblur, staggered inside groups */
