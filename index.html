@@ -4683,13 +4683,12 @@ function aslVideoFor(topic) {
     <div class="sheet-head"><h2 class="sheet-title" id="sheet-title">Watch in ASL</h2><button type="button" class="icon-btn" data-close aria-label="Close">${icon('close')}</button></div>
     <div class="sheet-body">
      ${aslVideoFor(topic)
-  ? `<video class="asl-video" src="${aslVideoFor(topic)}" controls playsinline preload="metadata" aria-label="ASL video: ${esc(topic)}"></video>`
+  ? `<video class="asl-video" src="${aslVideoFor(topic)}" controls autoplay playsinline preload="metadata" aria-label="ASL video: ${esc(topic)}"></video>`
   : `<div class="video-ph" role="img" aria-label="Placeholder for an ASL video: ${esc(topic)}">
       <span class="play" aria-hidden="true">${icon('play')}</span>
       <p class="video-ph-title">ASL video coming soon</p>
       <p class="video-ph-sub">${esc(topic)}</p>
     </div>`}
-      <p class="hint">We\u2019re recording ASL versions of every page. Until then, everything here is also written in plain English.</p>
     </div>
   </div>`);
 }
